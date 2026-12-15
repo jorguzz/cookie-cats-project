@@ -1,16 +1,14 @@
 # Project brief: first-gate placement (level 30 vs 40)
-Author: [Jordan Guzman] · Date: [December 13th, 2026]
+Author: [Jordan Guzman] · Date: [December 14th, 2026]
 
 
-This project has the goal of creating a is a decision memo that tells a product manager whether to ship the 
-later gate to all new players, backed by a reproducible analysis of a randomized test. The data is the public Cookie Cats A/B test, 
-described in the DataCamp project: players were randomly assigned at install to a first gate at level 30 or level 40. I utilized Claude
-to take on the role of a product manager and outline the scenario of why this deliverable is needed as well as required checkpoints to be
-deemed as suffice and completed.
+> Scenario is illustrative; data is the public Cookie Cats A/B test.
+
+The goal of this project is a decision memo that tells a product manager whether to ship the later gate to all new players, backed by a reproducible analysis of a randomized test. The data is the public Cookie Cats A/B test, described in the DataCamp project: players were randomly assigned at install to a first gate at level 30 or level 40. I used Claude to play the product manager, outline the scenario, and define the checkpoints each deliverable must meet.
 
 ## Background scenario
 Cookie Cats is a free-to-play, mobile puzzle game of the "connect-three" style that was popularized by games like Candy Crush. 
-Tactile Entertainment, a mobile games developer from Copenhagen, is considering making a change to moving the start of time gates 
+In this illustrative scenario, the game's live-ops team is considering moving the first time gate 
 from level 30 to 40. A time gate is usually seen in free-to-play games as a way for the developers to create pacing that doesn't
 allow players to blow through content. There is usually a way to skip them, but often requires players to spend real money or 
 premium currency, creating a cycle of micro transactions.
@@ -26,9 +24,8 @@ premium currency, creating a cycle of micro transactions.
 
 ## Hypothesis, metrics and decision rule
 
-**Hypothesis.
 
-** Moving the first gate to level 40 lets players enjoy more of the game before the first pause, so a larger share of them are still playing 7 days after install.
+**Hypothesis.** Moving the first gate to level 40 lets players enjoy more of the game before the first pause, so a larger share of them are still playing 7 days after install.
 
 | Metric | Definition | Role |
 | --- | --- | --- |
@@ -36,15 +33,16 @@ premium currency, creating a cycle of micro transactions.
 | **Day-1 retention** | Share of installs who played 1 day after install (`retention_1`) | Secondary, and a guardrail |
 | **Game rounds** | Rounds played in the first 14 days (`sum_gamerounds`) | Secondary, descriptive |
 
-**Decision rule (proposed; to be locked in the analysis plan before analysis):**
+**Decision rule** 
 
-- **Ship gate 40** if the 95% confidence interval for the Day-7 difference (gate 40 minus gate 30) lies entirely above 0, **and** Day-1 retention under gate 40 is not lower by more than **1.0 percentage point**.
-- **Keep gate 30** if the 95% interval for the Day-7 difference lies entirely below 0.
-- **Run a larger test** if the interval includes 0. The memo will report "no detectable effect", the minimum detectable effect, and the sample size a conclusive test would need.
+- **Ship gate 40** if the 95% confidence interval for the Day-7 difference (gate 40 minus gate 30) lies entirely above 0, the Day-7 estimate is at least **+1.0 percentage point**, **and** the lower end of the 95% interval for the Day-1 difference is above **−0.5 percentage points**.
+- **Keep gate 30** if the 95% interval for the Day-7 difference lies entirely below 0, or if it is above 0 but the estimate is under +1.0 point (a real but too-small gain).
+- **Keep gate 30 and flag the trade-off** if Day-7 meets the ship bar but the Day-1 check fails. The memo reports both numbers for the product manager to weigh.
+- **Run a larger test** if the Day-7 interval includes 0. The memo will report "no detectable effect", the minimum detectable effect, and the sample size a conclusive test would need.
 
-**Minimum worthwhile effect (proposed): +1.0 percentage point in Day-7 retention.** Moving the gate takes engineering, QA and design time, and carries an unmeasured monetization risk. A lift smaller than one point is unlikely to justify that cost and risk. This value will be confirmed with the Product Manager before analysis.
+**Minimum worthwhile effect: +1.0 percentage point in Day-7 retention.** Moving the gate takes engineering, QA and design time, and carries an unmeasured monetization risk. A lift smaller than one point is unlikely to justify that cost and risk.
 
-**Statistical settings:** two-sided tests, alpha = 0.05; correction for multiple comparisons across secondary metrics. Full method details are in `docs/analysis_plan.md`.
+**Statistical settings:** two-sided tests, alpha = 0.05; Holm correction across the secondary metrics. Full method details are in [the analysis plan](analysis_plan.md).
 
 
 ## Data
