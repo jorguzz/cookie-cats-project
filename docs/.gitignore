@@ -1,1 +1,24 @@
+# Data: raw files are downloaded by script, never committed
+data/raw/
+data/processed/
 
+# Secrets: never commit these
+kaggle.json
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
